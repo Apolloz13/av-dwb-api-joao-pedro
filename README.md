@@ -31,3 +31,9 @@ Rotas protegidas exigem o cabeçalho `Authorization: Bearer <token>`.
 ```json
 { "titulo": "Naruto", "genero": "Ação", "estudio": "Pierrot", "ano": 2002, "episodios": 220, "nota": 8.5, "status": "concluido", "sinopse": "..." }
 ```
+1. npm install
+2. Copie .env.example para .env e ajuste os valores
+3. Inicie o MySQL no XAMPP e crie o banco animes_db
+4. npx prisma migrate deploy
+5. npx prisma generate
+6. npm run dev
