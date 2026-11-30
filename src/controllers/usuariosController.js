@@ -14,12 +14,12 @@ export async function cadastrar(req, res) {
   if (senha.length < 6) {
     return res.status(400).json({ erro: 'A senha deve ter ao menos 6 caracteres.' });
   }
-  if (usuariosModel.buscarPorEmail(email)) {
+  if (await usuariosModel.buscarPorEmail(email)) {
     return res.status(409).json({ erro: 'Email já cadastrado.' });
   }
 
   const senhaCriptografada = await bcrypt.hash(senha, 10);
-  const usuario = usuariosModel.criar({ nome, email, senha: senhaCriptografada });
+  const usuario = await usuariosModel.criar({ nome, email, senha: senhaCriptografada });
 
   res.status(201).json({ id: usuario.id, nome: usuario.nome, email: usuario.email });
 }
@@ -31,7 +31,7 @@ export async function login(req, res) {
     return res.status(400).json({ erro: 'Informe email e senha.' });
   }
 
-  const usuario = usuariosModel.buscarPorEmail(email);
+  const usuario = await usuariosModel.buscarPorEmail(email);
   const senhaConfere = usuario && (await bcrypt.compare(senha, usuario.senha));
   if (!senhaConfere) {
     return res.status(401).json({ erro: 'Credenciais incorretas.' });
@@ -42,7 +42,7 @@ export async function login(req, res) {
 }
 
 // Lista usuários SEM a senha (nem a criptografada)
-export function listar(req, res) {
-  const lista = usuariosModel.listar().map(({ id, nome, email }) => ({ id, nome, email }));
+export async function listar(req, res) {
+  const lista = (await usuariosModel.listar()).map(({ id, nome, email }) => ({ id, nome, email }));
   res.json(lista);
 }

@@ -1,31 +1,33 @@
-// "Banco de dados" em memória: some quando o servidor reinicia.
-const animes = [];
-let proximoId = 1;
+import { prisma } from '../config/prisma.js';
 
 export function listar() {
-  return animes;
+  return prisma.anime.findMany();
 }
 
 export function buscarPorId(id) {
-  return animes.find((a) => a.id === id);
+  return prisma.anime.findUnique({ where: { id } });
 }
 
 export function criar(dados) {
-  const anime = { id: proximoId++, ...dados };
-  animes.push(anime);
-  return anime;
+  return prisma.anime.create({ data: dados });
 }
 
-export function atualizar(id, dados) {
-  const anime = buscarPorId(id);
-  if (!anime) return null;
-  Object.assign(anime, dados);
-  return anime;
+// P2025 = registro não encontrado
+export async function atualizar(id, dados) {
+  try {
+    return await prisma.anime.update({ where: { id }, data: dados });
+  } catch (e) {
+    if (e.code === 'P2025') return null;
+    throw e;
+  }
 }
 
-export function excluir(id) {
-  const indice = animes.findIndex((a) => a.id === id);
-  if (indice === -1) return false;
-  animes.splice(indice, 1);
-  return true;
+export async function excluir(id) {
+  try {
+    await prisma.anime.delete({ where: { id } });
+    return true;
+  } catch (e) {
+    if (e.code === 'P2025') return false;
+    throw e;
+  }
 }

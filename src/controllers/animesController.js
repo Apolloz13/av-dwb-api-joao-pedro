@@ -22,38 +22,42 @@ function pegarCampos(body) {
   return Object.fromEntries(Object.entries(campos).filter(([, v]) => v !== undefined));
 }
 
-export function listar(req, res) {
-  res.json(animesModel.listar());
+export async function listar(req, res) {
+  res.json(await animesModel.listar());
 }
 
-export function buscar(req, res) {
-  const anime = animesModel.buscarPorId(Number(req.params.id));
+export async function buscar(req, res) {
+  const id = Number(req.params.id);
+  const anime = Number.isInteger(id) ? await animesModel.buscarPorId(id) : null;
   if (!anime) return res.status(404).json({ erro: 'Anime não encontrado.' });
   res.json(anime);
 }
 
-export function criar(req, res) {
+export async function criar(req, res) {
   const dados = pegarCampos(req.body);
   const erro = validar(dados);
   if (erro) return res.status(400).json({ erro });
 
-  const anime = animesModel.criar({ status: 'quero assistir', ...dados });
+  const anime = await animesModel.criar({ status: 'quero assistir', ...dados });
   res.status(201).json(anime);
 }
 
-export function atualizar(req, res) {
+export async function atualizar(req, res) {
   const id = Number(req.params.id);
-  if (!animesModel.buscarPorId(id)) return res.status(404).json({ erro: 'Anime não encontrado.' });
+  if (!Number.isInteger(id)) return res.status(404).json({ erro: 'Anime não encontrado.' });
 
   const dados = pegarCampos(req.body);
   const erro = validar(dados, true);
   if (erro) return res.status(400).json({ erro });
 
-  res.json(animesModel.atualizar(id, dados));
+  const anime = await animesModel.atualizar(id, dados);
+  if (!anime) return res.status(404).json({ erro: 'Anime não encontrado.' });
+  res.json(anime);
 }
 
-export function excluir(req, res) {
-  const removido = animesModel.excluir(Number(req.params.id));
+export async function excluir(req, res) {
+  const id = Number(req.params.id);
+  const removido = Number.isInteger(id) ? await animesModel.excluir(id) : false;
   if (!removido) return res.status(404).json({ erro: 'Anime não encontrado.' });
   res.status(204).send();
 }

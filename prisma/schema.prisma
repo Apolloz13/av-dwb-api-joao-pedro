@@ -1,0 +1,38 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider            = "prisma-client"
+  output              = "../generated/prisma"
+  importFileExtension = "ts"
+}
+  
+
+datasource db {
+  provider = "mysql"
+}
+
+
+model Usuario {
+  id       Int      @id @default(autoincrement())
+  nome     String
+  email    String   @unique
+  senha    String
+  criadoEm DateTime @default(now())
+}
+
+model Anime {
+  id        Int      @id @default(autoincrement())
+  titulo    String
+  genero    String?
+  estudio   String?
+  ano       Int?
+  episodios Int?
+  nota      Float?
+  status    String   @default("quero assistir")
+  sinopse   String?  @db.Text
+  capa      String?
+  criadoEm  DateTime @default(now())
+}

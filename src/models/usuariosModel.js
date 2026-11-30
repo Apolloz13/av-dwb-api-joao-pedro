@@ -1,16 +1,13 @@
-const usuarios = [];
-let proximoId = 1;
+import { prisma } from '../config/prisma.js';
 
 export function listar() {
-  return usuarios;
+  return prisma.usuario.findMany();
 }
 
 export function buscarPorEmail(email) {
-  return usuarios.find((u) => u.email === email);
+  return prisma.usuario.findUnique({ where: { email } });
 }
 
 export function criar(dados) {
-  const usuario = { id: proximoId++, ...dados };
-  usuarios.push(usuario);
-  return usuario;
+  return prisma.usuario.create({ data: dados });
 }
