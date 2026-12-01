@@ -1,3 +1,4 @@
+import Mensagem from './Mensagem.jsx';
 import { useState } from 'react';
 import { chamarApi } from '../api.js';
 
@@ -63,8 +64,8 @@ export default function Login({ aoEntrar }) {
           onChange={(e) => setSenha(e.target.value)}
         />
 
-        {erro && <p style={{ color: 'crimson', margin: 0 }}>{erro}</p>}
-        {sucesso && <p style={{ color: 'seagreen', margin: 0 }}>{sucesso}</p>}
+        <Mensagem tipo="erro" texto={aviso || erro} />
+        <Mensagem tipo="sucesso" texto={sucesso} />
 
         <button type="submit" disabled={carregando}>
           {carregando ? 'Carregando...' : modo === 'login' ? 'Entrar' : 'Cadastrar'}

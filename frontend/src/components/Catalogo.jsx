@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { chamarApi } from '../api.js';
 import AnimeForm from './AnimeForm.jsx';
 import AnimeLista from './AnimeLista.jsx';
+import Mensagem from './Mensagem.jsx';
 
 export default function Catalogo({ token, aoSessaoExpirar }) {
   const [animes, setAnimes] = useState([]);
@@ -68,8 +69,8 @@ export default function Catalogo({ token, aoSessaoExpirar }) {
 
   return (
     <section>
-      {erro && <p style={{ color: 'crimson' }}>{erro}</p>}
-      {sucesso && <p style={{ color: 'seagreen' }}>{sucesso}</p>}
+      <Mensagem tipo="erro" texto={erro} />
+      <Mensagem tipo="sucesso" texto={sucesso} />
 
       <AnimeForm
         key={editando?.id ?? 'novo'}

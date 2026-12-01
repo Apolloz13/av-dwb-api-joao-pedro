@@ -7,12 +7,14 @@ export default function App() {
   const [usuario, setUsuario] = useState(
     JSON.parse(localStorage.getItem('usuario') || 'null')
   );
+  const [aviso, setAviso] = useState('');
 
   function entrar(novoToken, novoUsuario) {
     localStorage.setItem('token', novoToken);
     localStorage.setItem('usuario', JSON.stringify(novoUsuario));
     setToken(novoToken);
     setUsuario(novoUsuario);
+    setAviso('');
   }
 
   function sair() {
@@ -22,7 +24,12 @@ export default function App() {
     setUsuario(null);
   }
 
-  if (!token) return <Login aoEntrar={entrar} />;
+  function sessaoExpirada() {
+    sair();
+    setAviso('Sessão expirada. Faça login novamente.');
+  }
+
+  if (!token) return <Login aoEntrar={entrar} aviso={aviso} />;
 
   return (
     <main style={{ maxWidth: 800, margin: '40px auto', padding: 16 }}>
@@ -32,7 +39,7 @@ export default function App() {
           Olá, {usuario?.nome} <button onClick={sair}>Sair</button>
         </div>
       </header>
-      <Catalogo token={token} aoSessaoExpirar={sair} />
+      <Catalogo token={token} aoSessaoExpirar={sessaoExpirada} />
     </main>
   );
 }
