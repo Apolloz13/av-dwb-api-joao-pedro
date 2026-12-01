@@ -1,8 +1,8 @@
-import Mensagem from './Mensagem.jsx';
 import { useState } from 'react';
 import { chamarApi } from '../api.js';
+import Mensagem from './Mensagem.jsx';
 
-export default function Login({ aoEntrar }) {
+export default function Login({ aoEntrar, aviso }) {
   const [modo, setModo] = useState('login'); // 'login' ou 'cadastro'
   const [nome, setNome] = useState('');
   const [email, setEmail] = useState('');
